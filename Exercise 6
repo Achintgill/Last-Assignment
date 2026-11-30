@@ -1,0 +1,59 @@
+'''
+23.Print numbers from 1 to 10 using a for loop.
+24.Print all even numbers between 1 and 50.
+25.Display the multiplication table of a number.
+26.Find the sum of numbers from 1 to n.
+27.Find the factorial of a number using a loop.
+28.Print the first n terms of the Fibonacci sequence.
+'''
+# 23
+print("--- Task 23: Numbers 1 to 10 ---")
+for i in range(1, 11):
+    print(i)
+
+# 24
+print("\n--- Even Numbers (1 to 50) ---")
+for i in range(2, 51, 2):
+    print(i)
+
+# 25
+print("\n--- Multiplication Table ---")
+table_num = int(input("Enter a number for its multiplication table: "))
+
+for i in range(1, 11):
+    print(f"{table_num} x {i} = {table_num * i}")
+
+# 26
+print("\n--- Sum from 1 to n ---")
+n_sum = int(input("Enter a positive integer n: "))
+total_sum = 0
+
+for i in range(1, n_sum + 1):
+    total_sum += i
+
+print(f"Sum of numbers from 1 to {n_sum} is: {total_sum}")
+
+# 27
+print("\n--- Factorial ---")
+fact_num = int(input("Enter a non-negative integer for factorial: "))
+factorial = 1
+if fact_num < 0:
+    print("Factorial is not defined for negative numbers.")
+else:
+    for i in range(1, fact_num + 1):
+        factorial *= i
+    print(f"Factorial of {fact_num} is: {factorial}")
+
+# 28
+print("\n--- Fibonacci Sequence ---")
+terms = int(input("Enter the number of Fibonacci terms: "))
+a, b = 0, 1
+
+if terms <= 0:
+    print("Please enter a positive integer.")
+else:
+    print("Fibonacci sequence:", end=" ")
+    for _ in range(terms):
+        print(a, end=" ")
+        a, b = b, a + b
+    print()

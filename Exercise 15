@@ -1,0 +1,74 @@
+'''
+69.For a list of values, calculate mean, median, and mode.
+70.Calculate range, variance, and standard deviation.
+71.Calculate the first and third quartiles.
+72.Compare the mean and median of a dataset and write one observation.
+73.Use the statistics module to calculate mean, median, mode, variance, and standard deviation.
+'''
+
+#69
+data = [1,2,34,654,5,23,25,2,3,5,65,6,5]
+# Mean (Average)
+mean = sum(data) / len(data)
+# Median (Middle value of sorted list)
+sorted_data = sorted(data)
+n = len(sorted_data)
+if n % 2 == 1:
+    median = sorted_data[n // 2]
+else:
+    median = (sorted_data[n // 2 - 1] + sorted_data[n // 2]) / 2
+# Mode (Most frequent value)
+mode = max(set(data), key=data.count)
+print("Mean:", round(mean, 2))
+print("Median:", median)
+print("Mode:", mode)
+
+#70
+data = [1,2,34,654,5,23,25,2,3,5,65,6,5]
+# Range (Max - Min)
+data_range = max(data) - min(data)
+# Sample Variance
+mean = sum(data) / len(data)
+variance = sum((x - mean) ** 2 for x in data) / (len(data) - 1)
+# Standard Deviation (Square root of variance)
+std_dev = variance ** 0.5
+print("Range:", data_range)
+print("Variance:", round(variance, 2))
+print("Standard Deviation:", round(std_dev, 2))
+
+#71
+import statistics
+data = [1,2,3,4,5,6,7,8,9,10,6,5,0,6]
+quartiles = statistics.quantiles(data, n=4)
+q1 = quartiles  # 25th percentile
+q3 = quartiles  # 75th percentile
+print("First Quartile (Q1):", q1)
+print("Third Quartile (Q3):", q3)
+
+#72
+import statistics
+
+# Dataset with a high outlier (100)
+salaries = [65,75,65,70,75,78,80,92,100,54]
+
+mean_val = statistics.mean(salaries)
+median_val = statistics.median(salaries)
+
+print("Mean:", mean_val)
+print("Median:", median_val)
+
+if mean_val > median_val:
+    print("Observation: The mean is higher than the median, showing that the data is right-skewed due to a high outlier (100).")
+elif mean_val < median_val:
+    print("Observation: The mean is lower than the median, showing that the data is left-skewed due to a low outlier.")
+else:
+    print("Observation: The mean and median are equal, showing a symmetric distribution.")
+
+#73
+import statistics
+data = [1,2,34,654,5,23,25,2,3,5,65,6,5]
+print("Mean:", round(statistics.mean(data), 2))
+print("Median:", statistics.median(data))
+print("Mode:", statistics.mode(data))
+print("Variance:", round(statistics.variance(data), 2))
+print("Standard Deviation:", round(statistics.stdev(data), 2))

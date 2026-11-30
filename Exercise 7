@@ -1,0 +1,54 @@
+'''
+29.Count the number of characters in a string.
+30.Convert a sentence to uppercase and lowercase.
+31.Check whether a word is a palindrome.
+32.Count vowels in a sentence.
+33.Split a sentence into words and display each word.
+34.Replace one word in a sentence with another word.
+'''
+# 29
+print("--- Count Characters ---")
+text = input("Enter a string: ")
+print("Total characters (including spaces):", len(text))
+
+# 30
+print("\n--- Uppercase & Lowercase ---")
+sentence = input("Enter a sentence: ")
+print("Uppercase:", sentence.upper())
+print("Lowercase:", sentence.lower())
+
+# 31
+print("\n--- Palindrome Check ---")
+word = input("Enter a word: ")
+clean_word = word.lower()
+if clean_word == clean_word[::-1]:
+    print(f"'{word}' is a Palindrome.")
+else:
+    print(f"'{word}' is NOT a Palindrome.")
+
+# 32
+print("\n--- Count Vowels ---")
+vowel_sentence = input("Enter a sentence to count vowels: ")
+vowels = "aeiouAEIOU"
+vowel_count = 0
+for char in vowel_sentence:
+    if char in vowels:
+        vowel_count += 1
+print("Number of vowels:", vowel_count)
+
+# 33
+print("\n--- Split Sentence into Words ---")
+split_sentence = input("Enter a sentence to split: ")
+words = split_sentence.split()
+print("Words in the sentence:")
+for w in words:
+    print(w)
+
+# 34
+print("\n--- Replace Word ---")
+base_sentence = input("Enter a sentence: ")
+old_word = input("Enter the word to replace: ")
+new_word = input("Enter the new word: ")
+
+updated_sentence = base_sentence.replace(old_word, new_word)
+print("Updated sentence:", updated_sentence)

@@ -1,0 +1,47 @@
+'''
+35.Create a list of 10 student marks and display it.
+36.Find the largest and smallest values in a list.
+37.Calculate the sum and average of a list of numbers.
+38.Count how many marks are above 50.
+39.Sort a list in ascending and descending order.
+40.Remove duplicate values from a list.
+'''
+
+#35
+stu_marks=[98,89,65,78,65,97,79,46,97]
+print(stu_marks)
+
+#36
+obs=[46,479,26,9,6,49,46,64,946,9797,949,469,7,64]
+print("The Largest obs: ", max(obs))
+print("The Smallest obs: ", min(obs))
+
+#37
+num=[1,2,3,4,5,6,7,8,9,10]
+add=sum(num)
+avg=add/len(num)
+print("The sum is ", add)
+print("The average is ", avg)
+
+#38
+marks=[95,65,97,31,31,46,18,84,56,41]
+count=0
+for i in marks:
+    if i>50:
+        count+=1
+print("Number of marks that are above 50: ",count)
+
+#39
+list1=[5,864,531,48,46,468,34,54,867,9,435,443,41,44,69,89,6,6]
+list1.sort()
+print("Ascending order: ", list1)
+list1.sort(reverse=True)
+print("Descending Order: ", list1)
+
+#40
+items = [10,20,10,30,40,20,50,60,60,60]
+uni_items=[]
+for item in items:
+    if item not in uni_items:
+        uni_items.append(item)
+print("Without duplicates: ",uni_items)

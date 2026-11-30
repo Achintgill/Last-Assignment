@@ -1,0 +1,38 @@
+'''
+41.Create a tuple of five numbers and access an item by index.
+42.Create two sets and find their union, intersection, and difference.
+43.Create a dictionary with student names and marks.
+44.Add a new student to the dictionary and update one student's marks.
+45.Display the names of students who scored 60 or more.
+'''
+
+#41
+tup=(85,8,6,529,259,88)
+print("The element at intex 2 is ", tup[2])
+
+#42
+tup1=(1,2,3,4,5,6)
+tup2=(4,5,6,7,8,9,10)
+print("Union: ", tup1.union(tup2))
+print("Intersection: ", tup1.intersection(tup2))
+print("Difference (A-B): ", tup1.difference(tup2))
+
+#43
+students = {
+    "Aarav": 85,
+    "Diya": 54,
+    "Rohan": 72,
+    "Priya": 48
+}
+print("Initial dictionary:", students)
+
+# 44
+students["Kabir"] = 91       # Adds a new key-value pair
+students["Diya"] = 65        # Updates Diya's existing marks
+print("Updated dictionary:", students)
+
+# 45
+print("Students scoring 60 or more:")
+for name, marks in students.items():
+    if marks >= 60:
+        print(name)

@@ -1,0 +1,45 @@
+'''
+60.Handle division by zero using try and except.
+61.Ask the user to enter a number and handle invalid input.
+62.Use else and finally with a try-except block.
+63.Create a program that keeps asking for a valid number.
+'''
+
+#60
+try:
+    numerator = 10
+    denominator = 0
+    result = numerator / denominator
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero.")
+
+#61
+try:
+    num = int(input("Enter a number: "))
+    print("You entered:", num)
+except ValueError:
+    print("Invalid input! Please enter a valid integer.")
+
+#62
+try:
+    a = int(input("Enter numerator: "))
+    b = int(input("Enter denominator: "))
+    result = a / b
+except ZeroDivisionError:
+    print("Error: Denominator cannot be zero.")
+except ValueError:
+    print("Error: Please enter valid numbers.")
+else:
+    print("Division successful! Result:", result)
+finally:
+    print("Execution completed.")
+
+#63
+while True:
+    try:
+        num = int(input("Enter a valid number: "))
+        print("Thank you! You entered:", num)
+        break  # Exit the loop because input is valid
+    except ValueError:
+        print("Invalid input. Please try again.")

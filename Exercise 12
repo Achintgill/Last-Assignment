@@ -1,0 +1,34 @@
+'''
+56.Use the math module to calculate square root, power, and factorial.
+57.Use the random module to generate a random number.
+58.Use the datetime module to display the current date and time.
+59.Create a simple module named my_stats.py containing a function to calculate mean, then import it into another program.
+'''
+
+#56
+import math
+print("Square root of 25:", math.sqrt(25))
+print("2 raised to power 4:", math.pow(2, 4))
+print("Factorial of 5:", math.factorial(5))
+
+#57
+import random
+# Random integer between 1 and 100
+rand_int = random.randint(1, 100)
+print("Random integer (1-100):", rand_int)
+# Random floating-point number between 0 and 1
+rand_float = random.random()
+print("Random float (0-1):", round(rand_float, 3))
+
+#58
+import datetime
+now = datetime.datetime.now()
+print("Raw date and time:", now)
+print("Formatted:", now.strftime("%d-%m-%Y %I:%M:%S %p"))
+
+#59
+import my_stats
+
+data =[1,2,3,4,5,6,7,8,9,10]
+mean_value = my_stats.calculate_mean(data)
+print("Mean:", mean_value)

@@ -1,0 +1,46 @@
+'''
+46.Write a function to add two numbers.
+47.Write a function that returns the square of a number.
+48.Write a function to calculate the average of a list.
+49.Write a function to check whether a number is prime.
+50.Write a function that accepts keyword arguments and displays student details.
+'''
+
+#46
+def add_num(a,b):
+    return a+b
+result=add_num(20,10)
+print("Sum: ",result)
+
+#47
+def square(a):
+    return a**2
+result=square(4)
+print("Square: ", result)
+
+#48
+def avg(num):
+    if len(num) == 0:
+        return 0
+    return sum(num)/ len(num)
+marks=[45,84,46,87,54,8,45,98,87]
+print("The average: ", avg)
+
+#49
+def is_prime(n):
+    if n<=1:
+        return False
+    for i in range(2, int(n**0.5)+1):
+        if n%i == 0:
+            return False
+    return True
+print(" Is 17 prime?", is_prime(17))
+print(" Is 18 prime?", is_prime(18))
+
+#50
+def display_student(**details):
+    print("--- Student Details ---")
+    for key, value in details.items():
+        print(f"{key.capitalize()}: {value}")
+
+display_student(name="Aarav", age=16, grade="A", city="Vadodara")

@@ -1,0 +1,61 @@
+'''
+64.Create a CSV file containing student name, roll number, and marks.
+65.Read the CSV file and display each row.
+66.Calculate the average of the marks stored in the CSV file.
+67.Find the student with the highest marks.
+68.Write the results to a new CSV file.
+'''
+
+#64
+import csv
+students_data = [
+    ["Name", "Roll Number", "Marks"],
+    ["Aarav", 101, 85],
+    ["Diya", 102, 92],
+    ["Rohan", 103, 76],
+    ["Priya", 104, 88]
+]
+with open("students.csv", mode="w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerows(students_data)
+print("students.csv created successfully.")
+
+#65
+import csv
+with open("students.csv", mode="r") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+
+import csv
+
+marks_list = []
+top_student = ""
+highest_marks = -1
+
+# Read data from students.csv
+with open("students.csv", mode="r") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        marks = int(row["Marks"])
+        marks_list.append(marks)
+        
+        # 67. Check for highest marks
+        if marks > highest_marks:
+            highest_marks = marks
+            top_student = row["Name"]
+
+# 66. Calculate average marks
+average_marks = sum(marks_list) / len(marks_list)
+
+print("Average Marks:", round(average_marks, 2))
+print(f"Top Student: {top_student} ({highest_marks})")
+
+# 68. Write the results to a new CSV file
+with open("results.csv", mode="w", newline="") as out_file:
+    writer = csv.writer(out_file)
+    writer.writerow(["Metric", "Value"])
+    writer.writerow(["Average Marks", round(average_marks, 2)])
+    writer.writerow(["Top Student", f"{top_student} ({highest_marks})"])
+
+print("Results saved to results.csv.")

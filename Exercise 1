@@ -1,0 +1,29 @@
+'''
+1.Display your name, department, class, and college name.
+2.Display the sentence: Python is useful for statistics.
+3.Print three lines of information using print().
+4.Print a small table of five students and their marks using print().
+'''
+
+#1
+print("Name: Achint Kaur Gill")
+print("Department: Dept. Of Statistics")
+print("Class: BSc. First Year")
+print("College Name: The Maharaja Sayajirao University of Baroda")
+
+#2
+print("Python is useful for statistics.")
+
+#3
+print("Python is a high-level programming language.")
+print("It is easy to learn and read.")
+print("It has great libraries for data analysis like Pandas and NumPy.")
+
+#4
+print("Roll No.\tStudent Name\tMarks")
+print("-------------------------------------")
+print("101\t\tRohan\t\t88")
+print("102\t\tPriya\t\t92")
+print("103\t\tKabir\t\t79")
+print("104\t\tAnanya\t\t95")
+print("105\t\tDev\t\t84")

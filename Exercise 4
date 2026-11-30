@@ -1,0 +1,52 @@
+'''
+13.Calculate the remainder when one number is divided by another.
+14.Check whether two entered numbers are equal.
+15.Check whether a student has passed (marks are 40 or more).
+16.Use logical operators to check whether marks are between 0 and 100.
+17.Calculate simple interest: (principal × rate × time) / 100.
+'''
+
+# 13
+print("--- Remainder ---")
+dividend = int(input("Enter the first number (dividend): "))
+divisor = int(input("Enter the second number (divisor): "))
+
+if divisor != 0:
+    remainder = dividend % divisor
+    print(f"Remainder when {dividend} is divided by {divisor}: {remainder}")
+else:
+    print("Cannot divide by zero.")
+
+# 14
+print("\n--- Check Equality ---")
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+if num1 == num2:
+    print(f"Numbers {num1} and {num2} are equal.")
+else:
+    print(f"Numbers {num1} and {num2} are not equal.")
+# 15
+print("\n--- Pass Check ---")
+marks = float(input("Enter student's marks: "))
+
+if marks >= 40:
+    print("The student has passed")
+else:
+    print("The student has failed")
+
+# 16
+print("\n--- Valid Marks Range ---")
+check_marks = float(input("Enter marks to validate (0-100): "))
+
+if (check_marks >= 0) and (check_marks <= 100):
+    print("The given numbers lie between 1-100")
+
+# 17
+print("\n--- Simple Interest ---")
+principal = float(input("Enter principal amount: "))
+rate = float(input("Enter annual interest rate (%): "))
+time = float(input("Enter time period (in years): "))
+
+simple_interest = (principal * rate * time) / 100
+print(f"Simple Interest: {round(simple_interest, 2)}")
